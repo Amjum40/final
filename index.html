@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She Wants - Complete App</title>
+    <style>
+        /* ================= GLOBAL STYLES ================= */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow-x: hidden;
+            background: #fdfbfb;
+        }
+
+        .page {
+            display: none;
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ================= AUTH / SIGNUP STYLES ================= */
+        .auth-body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .signup-container,
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .signup-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .signup-body {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .alert {
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        /* ================= CALCULATOR STYLES ================= */
+        .calculator-body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        .calculator {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 320px;
+            padding: 20px;
+        }
+
+        .display {
+            background: #f8f9fa;
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            height: 80px;
+            font-size: 2.5em;
+            text-align: right;
+            padding: 20px;
+            box-sizing: border-box;
+            font-family: monospace;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .calc-btn {
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.25em;
+            cursor: pointer;
+            background: #eee;
+        }
+
+        .calc-btn.operator {
+            background: #ff9f43;
+            color: white;
+        }
+
+        .calc-btn.equals {
+            background: #2ecc71;
+            color: white;
+            grid-column: span 2;
+            width: 100%;
+            border-radius: 30px;
+        }
+
+        .calc-btn.clear {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* ================= WELCOME ANIMATION ================= */
+        .welcome-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        .flower {
+            font-size: 5em;
+            animation: bloom 2s ease-in-out infinite alternate;
+            margin: 20px;
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.2) rotate(10deg);
+            }
+        }
+
+        /* ================= DASHBOARD STYLES ================= */
+        .dash-body {
+            padding: 0;
+            background: linear-gradient(135deg, #fef3f8 0%, #fce7f3 25%, #f3e8ff 50%, #fae8ff 75%, #fef0ff 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .dash-body::before {
+            content: '🌸';
+            position: absolute;
+            font-size: 5em;
+            opacity: 0.1;
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .dash-body::after {
+            content: '🌺';
+            position: absolute;
+            font-size: 4em;
+            opacity: 0.1;
+            bottom: 15%;
+            right: 8%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            margin: 0 0 30px 0;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.1);
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, #ec4899, #a855f7, #ec4899) 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 30px 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #ffd4d4, #ffc9c9, #ffb8b8);
+            border-radius: 25px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.15);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(236, 72, 153, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.25);
+            border-color: #ec4899;
+        }
+
+        .card-icon {
+            font-size: 4.5em;
+            display: block;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.3));
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .card h2 {
+            color: #ec4899;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .card p {
+            color: #9333ea;
+            font-size: 1em;
+        }
+
+        .emergency-card {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 2px solid #fca5a5;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 25px rgba(239, 68, 68, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 8px 35px rgba(239, 68, 68, 0.4);
+            }
+        }
+
+        .emergency-card:hover {
+            border-color: #ef4444;
+        }
+
+        .helper-section {
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            padding: 25px;
+            background: linear-gradient(135deg, #ffd4d4, #ffe0e0);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.2);
+            border: 2px solid #ffb8b8;
+        }
+
+        .helper-section label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1em;
+            color: #be123c;
+            font-weight: 600;
+        }
+
+        .helper-section input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        /* ================= EMERGENCY STYLES ================= */
+        .emergency-body {
+            background: linear-gradient(135deg, #ffe0e0, #ffd4d4, #ffc9c9);
+            min-height: 100vh;
+            text-align: center;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sos-btn {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #e53e3e;
+            color: white;
+            font-size: 2em;
+            border: none;
+            cursor: pointer;
+            animation: pulse-red 2s infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes pulse-red {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.7);
+            }
+
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 20px rgba(229, 62, 62, 0);
+            }
+
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(229, 62, 62, 0);
+            }
+        }
+
+        .helper-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* ================= PERIOD TRACKER STYLES ================= */
+        .tracker-body {
+            background: linear-gradient(135deg, #f5d0fe 0%, #fae8ff 50%, #fbcfe8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .tracker-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tracker-header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .tracker-header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .flowers-decoration {
+            font-size: 2em;
+            margin: 10px 0;
+        }
+
+        .tracker-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .calendar-container {
+            margin-top: 20px;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h2 {
+            color: #a855f7;
+            margin: 0;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: transform 0.2s;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .day-label {
+            text-align: center;
+            font-weight: bold;
+            color: #a855f7;
+            padding: 10px;
+            font-size: 0.9em;
+        }
+
+        .day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            background: #f9fafb;
+            border: 2px solid transparent;
+        }
+
+        .day-cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+
+        .day-cell.period {
+            background: linear-gradient(135deg, #ec4899, #be185d);
+            color: white;
+            font-weight: bold;
+        }
+
+        .day-cell.predicted {
+            background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+            border: 2px dashed #ec4899;
+            color: #be185d;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .day-cell.predicted::after {
+            content: '🌸';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 0.7em;
+        }
+
+        .day-cell.today {
+            border: 3px solid #a855f7;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+        }
+
+        .day-cell.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+            border-radius: 10px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f5d0fe, #fae8ff);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #e879f9;
+        }
+
+        .stat-box h3 {
+            margin: 0 0 10px 0;
+            color: #a855f7;
+            font-size: 1.1em;
+        }
+
+        .stat-box p {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ec4899;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            cursor: pointer;
+            border: none;
+            font-size: 1em;
+            transition: transform 0.2s;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+        }
+
+        /* ================= SISTERHOOD CHAT STYLES ================= */
+        .chat-body {
+            background: linear-gradient(135deg, #ffeef8 0%, #fff0f5 50%, #f3e7ff 100%);
+            min-height: 100vh;
+        }
+
+        .chat-header-bar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            box-shadow: 0 2px 20px rgba(233, 30, 99, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-logo {
+            font-size: 1.5em;
+            font-weight: 600;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chat-main-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+        }
+
+        .chat-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.1);
+        }
+
+        .chat-sidebar h3 {
+            color: #9c27b0;
+            margin-bottom: 20px;
+        }
+
+        .chat-category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chat-category-item {
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #ffeef8, #f3e7ff);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-category-item:hover,
+        .chat-category-item.active {
+            border-color: #e91e63;
+            transform: translateX(5px);
+        }
+
+        .chat-feed {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.1);
+        }
+
+        .new-post-button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 1em;
+        }
+
+        .new-post-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        }
+
+        .chat-post-card {
+            background: linear-gradient(135deg, #ffeef8, #fff0f5);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(233, 30, 99, 0.08);
+        }
+
+        .chat-post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .chat-post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .chat-post-info {
+            flex: 1;
+        }
+
+        .chat-post-username {
+            font-weight: 600;
+            color: #9c27b0;
+        }
+
+        .chat-post-time {
+            font-size: 0.85em;
+            color: #999;
+        }
+
+        .chat-post-category {
+            padding: 4px 12px;
+            background: white;
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: #e91e63;
+        }
+
+        .chat-post-content {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .chat-post-actions {
+            display: flex;
+            gap: 15px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(233, 30, 99, 0.1);
+        }
+
+        .chat-action-btn {
+            padding: 6px 12px;
+            background: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .chat-action-btn:hover {
+            background: linear-gradient(135deg, #ffeef8, #f3e7ff);
+            color: #e91e63;
+        }
+
+        .chat-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-modal.show {
+            display: flex;
+        }
+
+        .chat-modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chat-modal-header h2 {
+            color: #9c27b0;
+        }
+
+        .chat-modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .chat-modal textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 15px;
+        }
+
+        .chat-modal textarea:focus {
+            outline: none;
+            border-color: #e91e63;
+        }
+
+        .chat-modal select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-family: inherit;
+        }
+
+        .chat-submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e91e63, #9c27b0);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= PAGE: CALCULATOR (HOME) ================= -->
+    <div id="page-calculator" class="page active">
+        <div class="calculator-body">
+            <div class="calculator">
+                <input type="text" class="display" id="calc-display" readonly value="0">
+                <div class="buttons">
+                    <button class="calc-btn clear" onclick="clearDisplay()">C</button>
+                    <button class="calc-btn" onclick="appendOperator('%')">%</button>
+                    <button class="calc-btn" onclick="appendOperator('/')">/</button>
+                    <button class="calc-btn operator" onclick="deleteLast()">DEL</button>
+                    <button class="calc-btn" onclick="appendNumber('7')">7</button>
+                    <button class="calc-btn" onclick="appendNumber('8')">8</button>
+                    <button class="calc-btn" onclick="appendNumber('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendOperator('*')">×</button>
+                    <button class="calc-btn" onclick="appendNumber('4')">4</button>
+                    <button class="calc-btn" onclick="appendNumber('5')">5</button>
+                    <button class="calc-btn" onclick="appendNumber('6')">6</button>
+                    <button class="calc-btn operator" onclick="appendOperator('-')">-</button>
+                    <button class="calc-btn" onclick="appendNumber('1')">1</button>
+                    <button class="calc-btn" onclick="appendNumber('2')">2</button>
+                    <button class="calc-btn" onclick="appendNumber('3')">3</button>
+                    <button class="calc-btn operator" onclick="appendOperator('+')">+</button>
+                    <button class="calc-btn" onclick="appendNumber('0')">0</button>
+                    <button class="calc-btn" onclick="appendNumber('.')">.</button>
+                    <button class="calc-btn equals" onclick="calculate()">=</button>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" onclick="Navigate('page-signup')"
+                        style="font-size: 0.85em; color: #bbb; text-decoration: none;">New User?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: SIGNUP ================= -->
+    <div id="page-signup" class="page">
+        <div class="auth-body">
+            <div class="signup-container">
+                <div class="signup-header">
+                    <h1>🌸 She Wants</h1>
+                    <p>Join our community</p>
+                </div>
+                <div class="signup-body">
+                    <div class="alert alert-error" id="signup-error"></div>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="s-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="s-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="s-pass" required minlength="8">
+                        </div>
+                        <button type="submit" class="submit-btn" id="s-btn">Create Account</button>
+                    </form>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <a href="#" onclick="Navigate('page-calculator')" style="color: #667eea;">Back to Calculator</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: CODE DISPLAY ================= -->
+    <div id="page-code" class="page">
+        <div class="auth-body">
+            <div class="signup-container" style="text-align: center; padding: 40px;">
+                <h2 style="color: #9c27b0;">🎉 Account Created!</h2>
+                <p>Your unique secret access code is:</p>
+                <div id="generated-code"
+                    style="font-size: 3em; font-weight: bold; color: #e91e63; margin: 20px 0; font-family: monospace;">
+                    -----</div>
+                <p style="color: #666; font-size: 0.9em;">Use this code on the calculator to login secretly.</p>
+                <button class="submit-btn" onclick="Navigate('page-calculator')">Go to Calculator Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: WELCOME ================= -->
+    <div id="page-welcome" class="page">
+        <div class="welcome-container">
+            <div class="flower">🌸</div>
+            <h1 id="w-greeting">Welcome Back!</h1>
+            <p>Accessing Secure Dashboard...</p>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: DASHBOARD ================= -->
+    <div id="page-dashboard" class="page">
+        <div class="dash-body">
+            <header>
+                <h1 style="color: #d53f8c;">🌸 She Wants</h1>
+                <div>
+                    <span id="d-username" style="margin-right: 15px; font-weight: bold;">User</span>
+                    <button onclick="Auth.logout()" style="padding: 5px 10px; cursor: pointer;">Logout</button>
+                </div>
+            </header>
+
+            <div class="dash-grid">
+                <div class="card" onclick="Navigate('page-tracker')">
+                    <span class="card-icon">📅</span>
+                    <h2>Period Tracker</h2>
+                    <p>Track your cycle</p>
+                </div>
+                <div class="card emergency-card" onclick="Navigate('page-emergency')">
+                    <span class="card-icon">🆘</span>
+                    <h2>Emergency Support</h2>
+                    <p>Find nearby help</p>
+                </div>
+                <div class="card" onclick="Navigate('page-chat')">
+                    <span class="card-icon">💬</span>
+                    <h2>Sisterhood Chat</h2>
+                    <p>Connect with others</p>
+                </div>
+            </div>
+
+            <div class="helper-section">
+                <label>
+                    <input type="checkbox" id="helper-toggle" onchange="toggleHelperMode()">
+                    <span>🛡️ I'm willing to help others (Helper Mode)</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: PERIOD TRACKER ================= -->
+    <div id="page-tracker" class="page">
+        <div class="tracker-body">
+            <div class="tracker-container">
+                <div class="tracker-header">
+                    <div class="flowers-decoration">🌺 🌸 🌺</div>
+                    <h1>Period Tracker</h1>
+                    <p style="color: #a855f7; font-size: 1.1em;">Track your cycle with love 💕</p>
+                </div>
+
+                <div class="tracker-card">
+                    <h2 style="color: #ec4899; text-align: center;">Your Calendar</h2>
+                    <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                        Click on the first day of your period to log it
+                    </p>
+
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
+                            <h2 id="current-month">Month Year</h2>
+                            <button class="nav-btn" onclick="changeMonth(1)">›</button>
+                        </div>
+
+                        <div class="calendar-grid">
+                            <div class="day-label">Sun</div>
+                            <div class="day-label">Mon</div>
+                            <div class="day-label">Tue</div>
+                            <div class="day-label">Wed</div>
+                            <div class="day-label">Thu</div>
+                            <div class="day-label">Fri</div>
+                            <div class="day-label">Sat</div>
+                        </div>
+                        <div class="calendar-grid" id="calendar-days"></div>
+                    </div>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-box" style="background: linear-gradient(135deg, #ec4899, #be185d);">
+                            </div>
+                            <span>Period Days</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box"
+                                style="background: linear-gradient(135deg, #fdf2f8, #fce7f3); border: 2px dashed #ec4899;">
+                            </div>
+                            <span>Predicted 🌸</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-box" style="border: 3px solid #a855f7;"></div>
+                            <span>Today</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tracker-card">
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <h3>💜 Cycle Length</h3>
+                            <p id="cycle-length">28 days</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>🌺 Period Length</h3>
+                            <p id="period-length">5 days</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>🌸 Next Period</h3>
+                            <p id="next-period">Calculating...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button class="back-btn" onclick="Navigate('page-dashboard')">← Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: SISTERHOOD CHAT ================= -->
+    <div id="page-chat" class="page">
+        <div class="chat-body">
+            <div class="chat-header-bar">
+                <div class="chat-logo">🌸 Sisterhood Chat</div>
+                <button class="back-btn" onclick="Navigate('page-dashboard')" style="margin: 0;">← Dashboard</button>
+            </div>
+
+            <div class="chat-main-container">
+                <aside class="chat-sidebar">
+                    <h3>💕 Categories</h3>
+                    <div class="chat-category-list">
+                        <div class="chat-category-item active" data-cat="all">
+                            <span>✨</span>
+                            <span>All Posts</span>
+                        </div>
+                        <div class="chat-category-item" data-cat="breakup">
+                            <span>💔</span>
+                            <span>Breakup Support</span>
+                        </div>
+                        <div class="chat-category-item" data-cat="selfcare">
+                            <span>💆♀️</span>
+                            <span>Self-Care</span>
+                        </div>
+                        <div class="chat-category-item" data-cat="fertility">
+                            <span>🤰</span>
+                            <span>Fertility</span>
+                        </div>
+                        <div class="chat-category-item" data-cat="relationships">
+                            <span>💑</span>
+                            <span>Relationships</span>
+                        </div>
+                        <div class="chat-category-item" data-cat="health">
+                            <span>🏥</span>
+                            <span>Health</span>
+                        </div>
+                        <div class="chat-category-item" data-cat="advice">
+                            <span>💬</span>
+                            <span>Girl Advice</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="chat-feed">
+                    <button class="new-post-button" onclick="openChatModal()">✍️ Share Your Thoughts</button>
+                    <div id="chat-posts-container"></div>
+                </main>
+            </div>
+        </div>
+
+        <!-- New Post Modal -->
+        <div class="chat-modal" id="chat-post-modal">
+            <div class="chat-modal-content">
+                <div class="chat-modal-header">
+                    <h2>Create New Post</h2>
+                    <button class="chat-modal-close" onclick="closeChatModal()">×</button>
+                </div>
+                <textarea id="chat-post-text" placeholder="Share with the sisterhood..."></textarea>
+                <select id="chat-post-category">
+                    <option value="all">General</option>
+                    <option value="breakup">Breakup Support</option>
+                    <option value="selfcare">Self-Care</option>
+                    <option value="fertility">Fertility</option>
+                    <option value="relationships">Relationships</option>
+                    <option value="health">Health</option>
+                    <option value="advice">Girl Advice</option>
+                </select>
+                <button class="chat-submit-btn" onclick="submitChatPost()">Post to Community</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE: EMERGENCY ================= -->
+    <div id="page-emergency" class="page">
+        <div class="emergency-body">
+            <h1>Emergency Support</h1>
+            <p>Find helpers within 5km or view incoming requests</p>
+
+            <div style="margin-bottom: 20px;">
+                <button onclick="showIncomingRequests()"
+                    style="background: #10b981; color: white; border: none; padding: 10px 20px; border-radius: 15px; cursor: pointer; margin-right: 10px;">
+                    📥 View Incoming Requests
+                </button>
+                <button onclick="updateMyLocation()"
+                    style="background: #6366f1; color: white; border: none; padding: 10px 20px; border-radius: 15px; cursor: pointer;">
+                    📍 Update My Location
+                </button>
+            </div>
+
+            <div id="incoming-requests"
+                style="display: none; margin: 20px 0; padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 15px;">
+                <h3 style="color: #10b981; margin-bottom: 10px;">📥 Emergency Requests Near You</h3>
+                <div id="requests-list"></div>
+            </div>
+            <button class="sos-btn" id="sos-btn" onclick="triggerEmergency()">
+                EMERGENCY SUPPORT
+                <span style="font-size: 0.4em; font-weight: normal; margin-top: 5px;">Press for Help</span>
+            </button>
+
+            <div id="e-status" style="margin: 20px 0; font-weight: bold; font-size: 1.2em;"></div>
+            <div id="e-location" style="margin: 10px 0; color: #666; font-size: 0.9em;"></div>
+            <div id="e-helpers"
+                style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px;"></div>
+
+            <button onclick="Navigate('page-dashboard')"
+                style="margin-top: 30px; background: transparent; border: 1px solid #ccc; padding: 10px 20px; border-radius: 20px; cursor: pointer;">Cancel
+                / Back</button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // --- NAVIGATION ---
+        function Navigate(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            // On Load checks
+            if (pageId === 'page-dashboard') {
+                const user = Auth.getCurrentUser();
+                if (!user) return Navigate('page-signup'); // Guard
+                document.getElementById('d-username').textContent = user.name;
+                document.getElementById('helper-toggle').checked = user.willingToHelp;
+            }
+            if (pageId === 'page-welcome') {
+                const user = Auth.getCurrentUser();
+                document.getElementById('w-greeting').textContent = `Welcome, ${user.name}!`;
+                setTimeout(() => Navigate('page-dashboard'), 2000);
+            }
+            if (pageId === 'page-tracker') {
+                renderCalendar();
+            }
+            if (pageId === 'page-chat') {
+                loadChatPosts();
+            }
+        }
+
+        // --- AUTH MODULE ---
+        const Auth = {
+            getUsers: () => JSON.parse(localStorage.getItem('sw_users') || '[]'),
+            saveUser: (u) => { const users = Auth.getUsers(); users.push(u); localStorage.setItem('sw_users', JSON.stringify(users)); },
+            findUserByCode: (c) => Auth.getUsers().find(u => u.code === c),
+            getCurrentUser: () => JSON.parse(localStorage.getItem('sw_current') || 'null'),
+
+            signup: (name, email, pass) => {
+                const code = Math.floor(100000 + Math.random() * 900000).toString();
+                const user = { name, email, pass, code, willingToHelp: false };
+                Auth.saveUser(user);
+                return code;
+            },
+
+            login: (code) => {
+                const user = Auth.findUserByCode(code);
+                if (user) {
+                    localStorage.setItem('sw_current', JSON.stringify(user));
+                    return true;
+                }
+                return false;
+            },
+
+            logout: () => {
+                localStorage.removeItem('sw_current');
+                Navigate('page-calculator');
+                clearDisplay(); // reset calc
+            }
+        };
+
+        // --- CALCULATOR LOGIC ---
+        let calcInput = '0';
+        function updateDisplay() { document.getElementById('calc-display').value = calcInput; }
+        function appendNumber(n) { calcInput = (calcInput === '0') ? n : calcInput + n; updateDisplay(); }
+        function appendOperator(op) { calcInput += op; updateDisplay(); }
+        function clearDisplay() { calcInput = '0'; updateDisplay(); }
+        function deleteLast() { calcInput = calcInput.length > 1 ? calcInput.slice(0, -1) : '0'; updateDisplay(); }
+
+        function calculate() {
+            // LOGIN CHECK
+            if (calcInput.length === 6 && Auth.login(calcInput)) {
+                Navigate('page-welcome');
+                return;
+            }
+            try {
+                // Safe Math
+                calcInput = new Function('return ' + calcInput.replace('×', '*'))().toString();
+            } catch { calcInput = 'Error'; }
+            updateDisplay();
+        }
+
+        // --- APP HANDLERS ---
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('s-name').value;
+            const email = document.getElementById('s-email').value;
+            const pass = document.getElementById('s-pass').value;
+
+            try {
+                const code = Auth.signup(name, email, pass);
+                document.getElementById('generated-code').textContent = code;
+                Navigate('page-code');
+                e.target.reset(); // clear form
+            } catch (err) {
+                alert("Error creating account");
+            }
+        }
+
+        function toggleHelperMode() {
+            const user = Auth.getCurrentUser();
+            user.willingToHelp = document.getElementById('helper-toggle').checked;
+            localStorage.setItem('sw_current', JSON.stringify(user));
+            // Update in full list too (simplified)
+            const users = Auth.getUsers().map(u => u.code === user.code ? user : u);
+            localStorage.setItem('sw_users', JSON.stringify(users));
+        }
+
+        // --- PERIOD TRACKER LOGIC ---
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        const CYCLE_LENGTH = 28;
+        const PERIOD_LENGTH = 5;
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth > 11) { currentYear++; currentMonth = 0; }
+            if (currentMonth < 0) { currentYear--; currentMonth = 11; }
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+
+            document.getElementById('current-month').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+
+            const calendarDays = document.getElementById('calendar-days');
+            calendarDays.innerHTML = '';
+
+            // Get period data
+            const periodData = getPeriodData();
+            const predictions = getPredictions(periodData);
+
+            // Add empty cells for days before month starts
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'day-cell empty';
+                calendarDays.appendChild(emptyCell);
+            }
+
+            // Add days of month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'day-cell';
+                dayCell.textContent = day;
+
+                const currentDate = new Date(currentYear, currentMonth, day);
+                const dateStr = formatDate(currentDate);
+
+                // Check if today
+                if (currentYear === today.getFullYear() &&
+                    currentMonth === today.getMonth() &&
+                    day === today.getDate()) {
+                    dayCell.classList.add('today');
+                }
+
+                // Check if period day
+                if (periodData.periods[dateStr]) {
+                    dayCell.classList.add('period');
+                }
+                // Check if predicted
+                else if (predictions.includes(dateStr)) {
+                    dayCell.classList.add('predicted');
+                }
+
+                // Click to log period
+                dayCell.addEventListener('click', () => logPeriod(currentDate));
+
+                calendarDays.appendChild(dayCell);
+            }
+
+            updateStats(periodData);
+        }
+
+        function formatDate(date) {
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+        }
+
+        function getPeriodData() {
+            const data = localStorage.getItem('sw_period_data');
+            if (data) return JSON.parse(data);
+            return { periods: {}, lastPeriodStart: null };
+        }
+
+        function savePeriodData(data) {
+            localStorage.setItem('sw_period_data', JSON.stringify(data));
+        }
+
+        function logPeriod(date) {
+            const periodData = getPeriodData();
+            const dateStr = formatDate(date);
+
+            if (periodData.periods[dateStr]) {
+                // Remove if already logged
+                delete periodData.periods[dateStr];
+            } else {
+                // Add period start and next days
+                periodData.periods[dateStr] = true;
+                periodData.lastPeriodStart = dateStr;
+
+                // Auto-add next 4 days
+                for (let i = 1; i < PERIOD_LENGTH; i++) {
+                    const nextDay = new Date(date);
+                    nextDay.setDate(date.getDate() + i);
+                    periodData.periods[formatDate(nextDay)] = true;
+                }
+            }
+
+            savePeriodData(periodData);
+            renderCalendar();
+        }
+
+        function getPredictions(periodData) {
+            const predictions = [];
+
+            if (!periodData.lastPeriodStart) return predictions;
+
+            // Predict next 3 periods
+            const lastDate = new Date(periodData.lastPeriodStart);
+
+            for (let cycle = 1; cycle <= 3; cycle++) {
+                const predictedStart = new Date(lastDate);
+                predictedStart.setDate(lastDate.getDate() + (CYCLE_LENGTH * cycle));
+
+                // Add predicted period days
+                for (let i = 0; i < PERIOD_LENGTH; i++) {
+                    const predictedDay = new Date(predictedStart);
+                    predictedDay.setDate(predictedStart.getDate() + i);
+                    predictions.push(formatDate(predictedDay));
+                }
+            }
+
+            return predictions;
+        }
+
+        function updateStats(periodData) {
+            document.getElementById('cycle-length').textContent = `${CYCLE_LENGTH} days`;
+            document.getElementById('period-length').textContent = `${PERIOD_LENGTH} days`;
+
+            if (periodData.lastPeriodStart) {
+                const lastDate = new Date(periodData.lastPeriodStart);
+                const nextDate = new Date(lastDate);
+                nextDate.setDate(lastDate.getDate() + CYCLE_LENGTH);
+
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                document.getElementById('next-period').textContent =
+                    `${monthNames[nextDate.getMonth()]} ${nextDate.getDate()}`;
+            } else {
+                document.getElementById('next-period').textContent = 'Log period first';
+            }
+        }
+
+        // --- SISTERHOOD CHAT LOGIC ---
+        const samplePosts = [
+            {
+                id: 1,
+                username: 'Anonymous',
+                category: 'selfcare',
+                content: 'Just wanted to share that practicing self-love changed my life! Taking time for yourself is not selfish, it\'s necessary. 💕',
+                time: '2h ago',
+                likes: 124,
+                liked: false
+            },
+            {
+                id: 2,
+                username: 'SisterSupport',
+                category: 'breakup',
+                content: 'Going through a tough breakup. Sometimes I feel like I\'ll never find someone who understands me. But this community gives me hope. Thank you all! 💔',
+                time: '5h ago',
+                likes: 89,
+                liked: false
+            },
+            {
+                id: 3,
+                username: 'HealthQueen',
+                category: 'health',
+                content: 'PSA: Don\'t ignore irregular periods! I finally went to the doctor and got diagnosed with PCOS. Early detection is key! 🏥',
+                time: '1d ago',
+                likes: 256,
+                liked: false
+            }
+        ];
+
+        function getCategoryName(category) {
+            const names = {
+                all: 'General',
+                breakup: 'Breakup Support',
+                selfcare: 'Self-Care',
+                fertility: 'Fertility',
+                relationships: 'Relationships',
+                health: 'Health',
+                advice: 'Girl Advice'
+            };
+            return names[category] || 'General';
+        }
+
+        function loadChatPosts() {
+            const posts = JSON.parse(localStorage.getItem('sw_chat_posts') || JSON.stringify(samplePosts));
+            const container = document.getElementById('chat-posts-container');
+
+            if (!container) return;
+
+            container.innerHTML = posts.map(post => `
+                <div class="chat-post-card">
+                    <div class="chat-post-header">
+                        <div class="chat-post-avatar">${post.username.charAt(0)}</div>
+                        <div class="chat-post-info">
+                            <div class="chat-post-username">${post.username}</div>
+                            <div class="chat-post-time">${post.time}</div>
+                        </div>
+                        <div class="chat-post-category">${getCategoryName(post.category)}</div>
+                    </div>
+                    <div class="chat-post-content">${post.content}</div>
+                    <div class="chat-post-actions">
+                        <button class="chat-action-btn ${post.liked ? 'liked' : ''}" onclick="toggleChatLike(${post.id})">
+                            ❤️ ${post.likes}
+                        </button>
+                        <button class="chat-action-btn">💬 Comment</button>
+                        <button class="chat-action-btn">↗️ Share</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleChatLike(postId) {
+            const posts = JSON.parse(localStorage.getItem('sw_chat_posts') || JSON.stringify(samplePosts));
+            const post = posts.find(p => p.id === postId);
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                localStorage.setItem('sw_chat_posts', JSON.stringify(posts));
+                loadChatPosts();
+            }
+        }
+
+        function openChatModal() {
+            document.getElementById('chat-post-modal').classList.add('show');
+        }
+
+        function closeChatModal() {
+            document.getElementById('chat-post-modal').classList.remove('show');
+            document.getElementById('chat-post-text').value = '';
+        }
+
+        function submitChatPost() {
+            const content = document.getElementById('chat-post-text').value.trim();
+            const category = document.getElementById('chat-post-category').value;
+
+            if (!content) {
+                alert('Please write something!');
+                return;
+            }
+
+            const user = Auth.getCurrentUser();
+            const posts = JSON.parse(localStorage.getItem('sw_chat_posts') || JSON.stringify(samplePosts));
+            const newPost = {
+                id: Date.now(),
+                username: user ? user.name : 'Anonymous',
+                category: category,
+                content: content,
+                time: 'Just now',
+                likes: 0,
+                liked: false
+            };
+
+            posts.unshift(newPost);
+            localStorage.setItem('sw_chat_posts', JSON.stringify(posts));
+
+            closeChatModal();
+            loadChatPosts();
+        }
+
+        // Category filtering
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.chat-category-item')) {
+                document.querySelectorAll('.chat-category-item').forEach(i => i.classList.remove('active'));
+                e.target.closest('.chat-category-item').classList.add('active');
+            }
+        });
+
+
+        // --- HAVERSINE DISTANCE CALCULATION & HELPER MATCHING (5KM RADIUS) ---
+
+        function haversine(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Earth's radius in kilometers
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return R * c;
+        }
+
+        function updateMyLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const user = Auth.getCurrentUser();
+                        if (!user) { alert('Please log in first!'); return; }
+                        const users = JSON.parse(localStorage.getItem('sw_users') || '[]');
+                        const userIndex = users.findIndex(u => u.code === user.code);
+                        if (userIndex !== -1) {
+                            users[userIndex].latitude = position.coords.latitude;
+                            users[userIndex].longitude = position.coords.longitude;
+                            users[userIndex].isAvailable = true;
+                            localStorage.setItem('sw_users', JSON.stringify(users));
+                            alert(`✅ Location updated!\\nYou are now discoverable as a helper!`);
+                        }
+                    },
+                    (error) => { alert('❌ Failed to get location.'); }
+                );
+            }
+        }
+
+        function showIncomingRequests() {
+            const user = Auth.getCurrentUser();
+            if (!user) { alert('Please log in first!'); return; }
+            const users = JSON.parse(localStorage.getItem('sw_users') || '[]');
+            const currentUser = users.find(u => u.code === user.code);
+            if (!currentUser || !currentUser.latitude) {
+                alert('⚠️ Please update your location first!');
+                return;
+            }
+            const allRequests = JSON.parse(localStorage.getItem('sw_sos_requests') || '[]');
+            const pendingRequests = allRequests.filter(r => r.status === 'pending' && r.userId !== user.code);
+            const nearbyRequests = [];
+            pendingRequests.forEach(request => {
+                if (request.location && request.location.lat) {
+                    const distance = haversine(currentUser.latitude, currentUser.longitude, request.location.lat, request.location.lng);
+                    if (distance <= 5) nearbyRequests.push({ ...request, distance: distance.toFixed(2) });
+                }
+            });
+            nearbyRequests.sort((a, b) => parseFloat(a.distance) - parseFloat(b.distance));
+            const container = document.getElementById('incoming-requests');
+            const listDiv = document.getElementById('requests-list');
+            if (nearbyRequests.length === 0) {
+                listDiv.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No emergency requests nearby. ✨</p>';
+            } else {
+                listDiv.innerHTML = nearbyRequests.map(req => `
+                    <div style="background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div>
+                                <strong style="color: #ef4444;">🆘 ${req.username}</strong>
+                                <br><small>${new Date(req.timestamp).toLocaleTimeString()}</small>
+                                <br><strong style="color: #10b981;">${req.distance} km away</strong>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                <button onclick="viewRequestOnMap(${req.location.lat}, ${req.location.lng})"
+                                        style="background: #a855f7; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9em;">
+                                    🗺️ View
+                                </button>
+                                <button onclick="acceptEmergencyRequest('${req.id}', ${req.location.lat}, ${req.location.lng}, '${req.username}', ${req.distance})"
+                                        style="background: #10b981; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9em;">
+                                    ✅ Help
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            container.style.display = 'block';
+        }
+
+        function viewRequestOnMap(lat, lng) {
+            window.open(`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`, '_blank');
+        }
+
+        function acceptEmergencyRequest(requestId, reqLat, reqLng, requesterName, distance) {
+            if (confirm(`Help ${requesterName}?\\n\\n📍 Distance: ${distance} km`)) {
+                const user = Auth.getCurrentUser();
+                const users = JSON.parse(localStorage.getItem('sw_users') || '[]');
+                const helper = users.find(u => u.code === user.code);
+                const requests = JSON.parse(localStorage.getItem('sw_sos_requests') || '[]');
+                const requestIndex = requests.findIndex(r => r.id == requestId);
+                if (requestIndex !== -1) {
+                    requests[requestIndex].status = 'accepted';
+                    requests[requestIndex].helperId = user.code;
+                    localStorage.setItem('sw_sos_requests', JSON.stringify(requests));
+                }
+                if (helper && helper.latitude) {
+                    window.open(`https://www.google.com/maps/dir/?api=1&origin=${helper.latitude},${helper.longitude}&destination=${reqLat},${reqLng}&travelmode=driving`, '_blank');
+                }
+                showIncomingRequests();
+                alert(`✅ Request accepted!`);
+            }
+        }
+
+        // --- EMERGENCY LOGIC WITH GOOGLE MAPS INTEGRATION ---
+        function triggerEmergency() {
+            document.getElementById('e-status').textContent = "Getting your location... 📡";
+            document.getElementById('sos-btn').style.animationDuration = '0.5s'; // Panic mode
+
+            // Get user's current location
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const userLocation = {
+                            lat: position.coords.latitude,
+                            lng: position.coords.longitude
+                        };
+
+                        // Show location to user
+                        document.getElementById('e-location').innerHTML = `
+                            📍 Your location: ${userLocation.lat.toFixed(4)}, ${userLocation.lng.toFixed(4)}
+                            <br><a href="https://www.google.com/maps/search/?api=1&query=${userLocation.lat},${userLocation.lng}" 
+                               target="_blank" style="color: #ec4899; text-decoration: underline;">View on Google Maps</a>
+                        `;
+
+                        // Broadcast SOS with location
+                        broadcastSOS(userLocation);
+
+                        // Find nearby helpers
+                        findNearbyHelpers(userLocation);
+                    },
+                    (error) => {
+                        console.error('Location error:', error);
+                        document.getElementById('e-status').textContent = "⚠️ Location access denied. Using approximate location...";
+
+                        // Use a default/approximate location
+                        const defaultLocation = { lat: 0, lng: 0 };
+                        broadcastSOS(defaultLocation);
+                        findNearbyHelpers(defaultLocation);
+                    }
+                );
+            } else {
+                document.getElementById('e-status').textContent = "⚠️ Location not supported by browser";
+                const defaultLocation = { lat: 0, lng: 0 };
+                broadcastSOS(defaultLocation);
+                findNearbyHelpers(defaultLocation);
+            }
+        }
+
+        function broadcastSOS(location) {
+            const user = Auth.getCurrentUser();
+            const sosRequest = {
+                id: Date.now(),
+                userId: user ? user.code : 'anonymous',
+                username: user ? user.name : 'Anonymous',
+                location: location,
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            // Store in localStorage for other "users" to see (simulated)
+            const requests = JSON.parse(localStorage.getItem('sw_sos_requests') || '[]');
+            requests.push(sosRequest);
+            localStorage.setItem('sw_sos_requests', JSON.stringify(requests));
+
+            document.getElementById('e-status').textContent = "✅ SOS Broadcast! Finding helpers...";
+        }
+
+        function findNearbyHelpers(myLocation) {
+            // Simulate finding helpers (in a real app, this would query a backend)
+            setTimeout(() => {
+                document.getElementById('e-status').textContent = "💝 Helpers found nearby!";
+
+                const helpers = [
+                    { name: 'Sarah M.', distance: '0.2', lat: myLocation.lat + 0.002, lng: myLocation.lng + 0.001 },
+                    { name: 'Anonymous Helper', distance: '0.5', lat: myLocation.lat + 0.005, lng: myLocation.lng - 0.002 },
+                    { name: 'Lisa K.', distance: '0.8', lat: myLocation.lat - 0.003, lng: myLocation.lng + 0.004 }
+                ];
+
+                const list = document.getElementById('e-helpers');
+                list.innerHTML = helpers.map(helper => `
+                    <div class="helper-item">
+                        <div>
+                            <strong>${helper.name}</strong><br>
+                            <small>${helper.distance}km away</small>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button onclick="viewHelperOnMap(${helper.lat}, ${helper.lng})" 
+                                    style="background: #a855f7; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.9em;">
+                                🗺️ Map
+                            </button>
+                            <button onclick="getDirectionsToHelper(${myLocation.lat}, ${myLocation.lng}, ${helper.lat}, ${helper.lng}, '${helper.name}', ${helper.distance})" 
+                                    style="background: #ec4899; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9em;">
+                                Request Help 💝
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }, 2000);
+        }
+
+        function viewHelperOnMap(lat, lng) {
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+            window.open(mapsUrl, '_blank');
+        }
+
+        function getDirectionsToHelper(myLat, myLng, helperLat, helperLng, helperName, distance) {
+            if (confirm(`Request help from ${helperName}? They are ${distance} km away.\n\nThis will open Google Maps with directions.`)) {
+                const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${myLat},${myLng}&destination=${helperLat},${helperLng}&travelmode=driving`;
+                const opened = window.open(mapsUrl, '_blank');
+
+                if (opened) {
+                    document.getElementById('e-status').textContent = `📍 Opening directions to ${helperName}...`;
+                } else {
+                    alert('Popup blocked! Please allow popups or click here:\n' + mapsUrl);
+                }
+            }
+        }
+
+        // Init
+        // Check if already logged in?
+        if (Auth.getCurrentUser()) {
+            Navigate('page-dashboard');
+        } else {
+            Navigate('page-calculator');
+        }
+    </script>
+</body>
+
+</html>
